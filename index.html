@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attendance</title>
+<meta name="theme-color" content="#14243B">
+<meta name="apple-mobile-web-app-title" content="Attendance">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2314243B'/%3E%3Ccircle cx='18.5' cy='25' r='5.2' fill='%23FFFFFF' opacity='.55'/%3E%3Cpath d='M8.5 44c0-6.6 4.5-10.6 10-10.6 3.2 0 6 1.3 7.8 3.6' fill='none' stroke='%23FFFFFF' stroke-opacity='.55' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='45.5' cy='25' r='5.2' fill='%23FFFFFF' opacity='.55'/%3E%3Cpath d='M55.5 44c0-6.6-4.5-10.6-10-10.6-3.2 0-6 1.3-7.8 3.6' fill='none' stroke='%23FFFFFF' stroke-opacity='.55' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23FFFFFF'/%3E%3Cpath d='M19.5 48c0-8.4 5.6-13.6 12.5-13.6S44.5 39.6 44.5 48' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='47' r='9.5' fill='%23F2B33D' stroke='%2314243B' stroke-width='3'/%3E%3Cpath d='M47 42.4v9.2M42.4 47h9.2' stroke='%2314243B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14243B; --ink-2:#22385A; --paper:#F5F7FB; --surface:#FFFFFF; --text:#18212F; --muted:#5B6880; --faint:#8A95A8;
+  --line:#DDE2EC; --amber:#F2B33D; --amber-ink:#5A3D00; --ok:#2F8F6E; --ok-soft:#E1F2EB; --bad:#B3261E; --bad-soft:#FBE6E4; --wait:#8A6A14; --wait-soft:#FBF1D7;
+  --plate:#14243B; --plate-2:#1E3352; --plate-ink:#F2B33D; --plate-soft:#9FB0C9; --seg-on:#14243B; --seg-on-ink:#FFFFFF;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display:"Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1524; --surface:#132035; --text:#E7ECF4; --muted:#A3B0C4; --faint:#7B889C; --line:#253650;
+    --ok:#5FC79F; --ok-soft:#163327; --bad:#F2918A; --bad-soft:#3A1A1A; --wait:#E8C565; --wait-soft:#332914;
+    --plate:#0A1220; --plate-2:#17253B; --seg-on:#F2B33D; --seg-on-ink:#3A2700; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1524; --surface:#132035; --text:#E7ECF4; --muted:#A3B0C4; --faint:#7B889C; --line:#253650;
+  --ok:#5FC79F; --ok-soft:#163327; --bad:#F2918A; --bad-soft:#3A1A1A; --wait:#E8C565; --wait-soft:#332914;
+  --plate:#0A1220; --plate-2:#17253B; --seg-on:#F2B33D; --seg-on-ink:#3A2700; color-scheme:dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--text);font:17px/1.5 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:#fff}
+.bar-in{max-width:480px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.bar-logo{width:34px;height:34px;flex:none}
+.bar-logo svg{display:block;width:100%;height:100%}
+.bar h1{font:700 21px/1.1 var(--display);letter-spacing:-.01em;margin:0;flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);color:#DCE4F0;border:0;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#8A95A8;display:block}
+.pill[data-s="live"] i{background:#5FD3A6}
+.pill[data-s="connecting"] i{background:var(--amber)}
+.pill[data-s="offline"] i{background:#E8857C}
+.menu-btn{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+
+main{max-width:480px;margin:0 auto;padding:18px 16px 48px}
+.notice{border-radius:12px;padding:11px 14px;font-size:15px;margin-bottom:14px;background:var(--wait-soft);color:var(--wait)}
+.notice.bad{background:var(--bad-soft);color:var(--bad)}
+
+/* meeting picker */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:10px;padding:11px 8px;font-weight:700;font-size:17px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--seg-on-ink)}
+.when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 12px}
+.when-date{font:700 20px/1.25 var(--display);letter-spacing:-.01em}
+.when-sub{font-size:14px;color:var(--muted)}
+.date-btn{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden}
+.date-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+/* the counter plate */
+.plate{background:var(--plate);border-radius:22px;padding:18px 16px 16px;color:#fff}
+.plate-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--plate-soft);min-height:22px}
+.plate-top button{border:0;background:none;color:var(--plate-soft);font-size:14px;text-decoration:underline;padding:4px}
+.count{display:block;width:100%;border:0;background:none;color:var(--plate-ink);text-align:center;font:800 104px/1 var(--display);letter-spacing:-.04em;padding:6px 0 10px;font-variant-numeric:tabular-nums;caret-color:#fff;-moz-appearance:textfield;appearance:textfield}
+.count::-webkit-outer-spin-button,.count::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.count::placeholder{color:#3B5275}
+.count:focus{outline:none}
+.plate:focus-within{box-shadow:0 0 0 3px var(--amber)}
+.steps{display:grid;grid-template-columns:64px 1fr 1fr 64px;gap:10px}
+.steps button{border:0;border-radius:16px;background:var(--plate-2);color:#fff;height:64px;font:700 20px/1 var(--display);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.steps button.big{font-size:38px;font-weight:600}
+.steps button.plus{background:var(--amber);color:var(--amber-ink)}
+.steps button:active{transform:scale(.97)}
+.steps button:disabled{opacity:.35}
+.plate-hint{text-align:center;font-size:13.5px;color:var(--plate-soft);margin-top:10px}
+
+.note-row{margin-top:12px}
+.link{border:0;background:none;color:var(--muted);text-decoration:underline;padding:6px 2px;font-size:15px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:16px;min-height:64px;resize:vertical}
+textarea:focus{outline:2px solid var(--ink);border-color:var(--ink)}
+.err{color:var(--bad);font-size:15px;margin:10px 2px 0}
+.err:empty{display:none}
+.save{display:block;width:100%;margin-top:14px;border:0;border-radius:16px;background:var(--ok);color:#fff;font:700 19px/1 var(--body);padding:19px 16px}
+.save:disabled{background:var(--line);color:var(--faint)}
+.saved-note{font-size:14.5px;color:var(--muted);margin:10px 2px 0;text-align:center}
+.del{display:block;margin:6px auto 0;border:0;background:none;color:var(--bad);text-decoration:underline;font-size:15px;padding:6px}
+
+/* recent + month */
+h2{font:700 19px/1.2 var(--display);letter-spacing:-.01em;margin:30px 2px 10px}
+.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:12px 14px;color:var(--text)}
+.row:active{background:var(--paper)}
+.row-date{font-weight:700}
+.row-sub{font-size:14px;color:var(--muted)}
+.row-n{font:800 28px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:var(--wait-soft);color:var(--wait)}
+.empty{padding:18px 14px;color:var(--muted);font-size:15px}
+.month{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mstat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.mstat b{display:block;font:800 30px/1.05 var(--display);letter-spacing:-.02em}
+.mstat span{font-size:14px;color:var(--muted)}
+
+/* sign in */
+.signin{min-height:100vh;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px 18px}
+.card{background:var(--surface);color:var(--text);border-radius:20px;width:100%;max-width:400px;padding:26px 22px}
+.card .lg{width:56px;height:56px;margin-bottom:14px}
+.card .lg svg{display:block;width:100%;height:100%}
+.card h1{font:700 26px/1.15 var(--display);margin:0 0 4px;letter-spacing:-.01em}
+.card p{margin:0 0 18px;color:var(--muted);font-size:15.5px}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
+input.t{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:13px 14px;font-size:17px}
+input.t:focus{outline:2px solid var(--ink);border-color:var(--ink)}
+.card .save{margin-top:18px}
+.small{font-size:14px;color:var(--muted)}
+
+/* sheet / dialogs */
+.back{position:fixed;inset:0;z-index:50;background:rgba(8,14,24,.5);display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0px)}
+@media (min-width:560px){.back{align-items:center;padding:20px}}
+.sheet{background:var(--surface);color:var(--text);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 18px 22px}
+@media (min-width:560px){.sheet{border-radius:20px}}
+.sheet h3{font:700 21px/1.2 var(--display);margin:0 0 8px}
+.sheet p{margin:0 0 16px;color:var(--muted)}
+.sheet .btns{display:grid;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;font-weight:700;font-size:17px;color:var(--text)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:440px}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:15.5px;box-shadow:0 6px 24px rgba(0,0,0,.25);text-align:center}
+.toast.bad{background:var(--bad)}
+.loading{min-height:100vh;display:grid;place-items:center;background:var(--ink);color:#C9D3E3}
+</style>
+</head>
+<body>
+<div id="root"><div class="loading">Opening…</div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+'use strict';
+/* =========================================================
+   CLOUD SETTINGS: the same Project URL and publishable key as
+   the Congregation Records app. Never the secret key.
+   ========================================================= */
+const SUPABASE_URL = 'https://tpsvqhjogkxslporghdq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_TI_nycbnQ_mm8W54-FS8Bw_q8ZF38W_';
+
+const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js';
+const KEYS = { auth: 'attapp-sb-auth', cache: 'attapp-cache', queue: 'attapp-queue', draft: 'attapp-drafts', user: 'attapp-user' };
+const COLS = 'id,meeting_type,meeting_date,attendance,notes,updated_at,updated_by';
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#14243B"/><circle cx="18.5" cy="25" r="5.2" fill="#FFFFFF" opacity=".55"/><path d="M8.5 44c0-6.6 4.5-10.6 10-10.6 3.2 0 6 1.3 7.8 3.6" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><circle cx="45.5" cy="25" r="5.2" fill="#FFFFFF" opacity=".55"/><path d="M55.5 44c0-6.6-4.5-10.6-10-10.6-3.2 0-6 1.3-7.8 3.6" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="7" fill="#FFFFFF"/><path d="M19.5 48c0-8.4 5.6-13.6 12.5-13.6S44.5 39.6 44.5 48" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><circle cx="47" cy="47" r="9.5" fill="#F2B33D" stroke="#14243B" stroke-width="3"/><path d="M47 42.4v9.2M42.4 47h9.2" stroke="#14243B" stroke-width="3" stroke-linecap="round"/></svg>';
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const TYPE = { midweek: 'Midweek', weekend: 'Weekend' };
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const longDate = s => { const d = parse(s); return `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+const shortDate = s => { const d = parse(s); return `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
+const keyOf = (type, date) => `${type}|${date}`;
+const load = (k, dflt) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? dflt; } catch (e) { return dflt; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const isNet = e => !!e && !e.code && /fetch|network|load failed|timeout|offline/i.test(String(e.message || e));
+
+const S = {
+  client: null, email: '', role: '', rows: new Map(), queue: load(KEYS.queue, []), drafts: load(KEYS.draft, {}),
+  live: 'connecting', online: navigator.onLine, busy: false, libFailed: false,
+  type: 'weekend', date: iso(today()), noteOpen: false, chosen: false
+};
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(() => t.remove(), bad ? 6000 : 3000);
+}
+function sheet(html, onReady) {
+  const b = document.createElement('div'); b.className = 'back';
+  b.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  b.addEventListener('click', e => { if (e.target === b) close(); });
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  function close() { b.remove(); document.removeEventListener('keydown', onKey); }
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(b); onReady && onReady(b, close);
+  setTimeout(() => (b.querySelector('input,button.primary,button') || b).focus(), 30);
+  return close;
+}
+function confirmSheet(title, text, label, danger) {
+  return new Promise(res => {
+    let done = false;
+    sheet(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="btns"><button class="btn ${danger ? 'danger' : 'primary'}" data-ok>${esc(label)}</button><button class="btn" data-no>Cancel</button></div>`, (b, close) => {
+      $('[data-ok]', b).onclick = () => { done = true; close(); res(true); };
+      $('[data-no]', b).onclick = () => { close(); };
+      const mo = new MutationObserver(() => { if (!b.isConnected) { mo.disconnect(); if (!done) res(false); } }); mo.observe(document.body, { childList: true });
+    });
+  });
+}
+
+/* ---------- records: server rows plus changes waiting to be sent ---------- */
+function view() {
+  const m = new Map();
+  for (const r of S.rows.values()) m.set(keyOf(r.meeting_type, r.meeting_date), Object.assign({}, r));
+  for (const op of S.queue) {
+    const k = keyOf(op.type, op.date);
+    if (op.op === 'upsert') m.set(k, Object.assign({}, m.get(k) || {}, { meeting_type: op.type, meeting_date: op.date, attendance: op.count, notes: op.notes, pending: true }));
+    else m.delete(k);
+  }
+  return m;
+}
+const current = () => view().get(keyOf(S.type, S.date)) || null;
+function saveCache() { if (S.email) store(KEYS.cache, { email: S.email, role: S.role, rows: [...S.rows.values()] }); }
+function applyRow(r) {
+  for (const [id, x] of S.rows) if (id !== r.id && x.meeting_type === r.meeting_type && x.meeting_date === r.meeting_date) S.rows.delete(id);
+  S.rows.set(r.id, r); saveCache();
+}
+
+/** Meeting days, learned from the meetings already recorded (Friday and Sunday until there are some). */
+function meetingDay(type) {
+  const c = [0, 0, 0, 0, 0, 0, 0];
+  for (const r of S.rows.values()) if (r.meeting_type === type) c[parse(r.meeting_date).getDay()]++;
+  const best = c.indexOf(Math.max(...c));
+  return Math.max(...c) ? best : (type === 'midweek' ? 5 : 0);
+}
+/** The most recent date (today or earlier) that falls on this meeting's day. */
+function lastDateFor(type) { const t = today(), back = (t.getDay() - meetingDay(type) + 7) % 7; const d = new Date(t); d.setDate(t.getDate() - back); return iso(d); }
+function pickDefault() {
+  const mw = lastDateFor('midweek'), we = lastDateFor('weekend');
+  if (mw >= we) { S.type = 'midweek'; S.date = mw; } else { S.type = 'weekend'; S.date = we; }
+}
+
+/* ---------- drafts: a count in progress is kept on this phone ---------- */
+const draftKey = () => keyOf(S.type, S.date);
+function getDraft() { return S.drafts[draftKey()] || null; }
+function setDraft(value, notes) {
+  const k = draftKey(); const cur = current();
+  if (value === '' && !notes) delete S.drafts[k];
+  else if (cur && String(cur.attendance) === String(value) && (cur.notes || '') === (notes || '')) delete S.drafts[k];
+  else S.drafts[k] = { value, notes, at: Date.now() };
+  for (const [kk, d] of Object.entries(S.drafts)) if (Date.now() - d.at > 1000 * 60 * 60 * 24 * 14) delete S.drafts[kk];
+  store(KEYS.draft, S.drafts);
+}
+
+/* ---------- sending to the cloud ---------- */
+function saveQueue() { store(KEYS.queue, S.queue); }
+async function flush() {
+  if (S.busy || !S.client || S.libFailed || !S.queue.length) { renderStatus(); return; }
+  S.busy = true; renderStatus();
+  while (S.queue.length) {
+    const op = S.queue[0];
+    try {
+      if (op.op === 'upsert') {
+        const r = await S.client.from('attendance').upsert({ meeting_type: op.type, meeting_date: op.date, attendance: op.count, notes: op.notes || null }, { onConflict: 'meeting_type,meeting_date' }).select(COLS).single();
+        if (r.error) throw r.error;
+        applyRow(r.data);
+      } else {
+        const r = await S.client.from('attendance').delete().eq('meeting_type', op.type).eq('meeting_date', op.date);
+        if (r.error) throw r.error;
+        for (const [id, x] of S.rows) if (x.meeting_type === op.type && x.meeting_date === op.date) S.rows.delete(id);
+        saveCache();
+      }
+      S.queue.shift(); saveQueue(); S.online = true;
+    } catch (e) {
+      if (isNet(e)) { S.online = false; break; }
+      S.queue.shift(); saveQueue();
+      toast(e.code === '42501' ? 'Your account can’t change attendance. Ask the secretary to check your access.' : `${TYPE[op.type]} ${shortDate(op.date)} wasn’t saved: ${e.message || e}`, true);
+    }
+  }
+  S.busy = false; renderForm(); renderList(); renderStatus();
+}
+function enqueue(op) {
+  S.queue = S.queue.filter(o => keyOf(o.type, o.date) !== keyOf(op.type, op.date));
+  S.queue.push(op); saveQueue();
+}
+async function fetchRows() {
+  const r = await S.client.from('attendance').select(COLS).order('meeting_date', { ascending: false }).limit(500);
+  if (r.error) throw r.error;
+  S.rows = new Map((r.data || []).map(x => [x.id, x])); S.online = true; saveCache();
+}
+
+/* ---------- start-up and sign-in ---------- */
+function loadLib() {
+  if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = LIB; s.onload = () => window.supabase ? res(window.supabase) : rej(new Error('missing')); s.onerror = () => rej(new Error('blocked')); document.head.appendChild(s); });
+}
+async function start() {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { $('#root').innerHTML = `<div class="signin"><div class="card"><div class="lg">${LOGO}</div><h1>Almost ready</h1><p>Open this file in a text editor and paste your Supabase Project URL and publishable key at the top, next to SUPABASE_URL and SUPABASE_ANON_KEY.</p></div></div>`; return; }
+  try {
+    const lib = await loadLib();
+    S.client = lib.createClient(SUPABASE_URL.replace(/\/+$/, ''), SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: KEYS.auth } });
+  } catch (e) { S.libFailed = true; return offlineStart(); }
+  let note = '';
+  for (;;) {
+    let session = null;
+    try { session = (await S.client.auth.getSession()).data.session; } catch (e) { }
+    if (!session) { await signIn(note); note = ''; continue; }
+    S.email = (session.user?.email || '').toLowerCase();
+    const m = await S.client.from('members').select('role').maybeSingle();
+    if (m.error) { if (isNet(m.error)) return offlineStart(); await S.client.auth.signOut().catch(() => { }); note = `Your access couldn’t be checked (${m.error.message}).`; continue; }
+    if (!m.data) { await S.client.auth.signOut().catch(() => { }); note = `${S.email} isn’t on the congregation’s list. Ask the secretary to add it.`; continue; }
+    S.role = m.data.role; break;
+  }
+  store(KEYS.user, S.email);
+  const cache = load(KEYS.cache, null);
+  if (cache && cache.email === S.email) S.rows = new Map((cache.rows || []).map(x => [x.id, x]));
+  try { await fetchRows(); } catch (e) { if (!isNet(e)) toast('Couldn’t load meetings: ' + (e.message || e), true); S.online = false; }
+  pickDefault(); renderApp(); subscribe(); flush();
+  setInterval(() => { if (document.visibilityState === 'visible' && S.live !== 'live') refresh(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+  window.addEventListener('online', () => refresh());
+  window.addEventListener('offline', () => { S.online = false; renderStatus(); });
+}
+async function refresh() {
+  try { await flush(); await fetchRows(); renderForm(); renderList(); } catch (e) { if (isNet(e)) S.online = false; }
+  renderStatus();
+}
+function offlineStart() {
+  const cache = load(KEYS.cache, null);
+  if (!cache || !cache.email) { $('#root').innerHTML = `<div class="signin"><div class="card"><div class="lg">${LOGO}</div><h1>No connection</h1><p>The attendance records can’t be reached. Check the internet connection, then try again.</p><button class="save" onclick="location.reload()">Try again</button></div></div>`; return; }
+  S.email = cache.email; S.role = cache.role; S.rows = new Map((cache.rows || []).map(x => [x.id, x])); S.online = false; S.live = 'offline';
+  pickDefault(); renderApp();
+  toast(S.libFailed ? 'Offline. Counts you save are kept on this phone; open the app again when you’re online to send them.' : 'Offline. Counts you save are kept on this phone and sent when you’re back online.', true);
+}
+function signIn(note) {
+  return new Promise(resolve => {
+    $('#root').innerHTML = `<div class="signin"><div class="card">
+      <div class="lg">${LOGO}</div><h1>Meeting attendance</h1><p>Sign in to record the number attending.</p>
+      <form id="si" novalidate>
+        <label class="f" for="si-e">Email</label><input class="t" id="si-e" type="email" autocomplete="username" inputmode="email">
+        <label class="f" for="si-p">Password</label><input class="t" id="si-p" type="password" autocomplete="current-password">
+        <p class="err" id="si-err">${esc(note)}</p>
+        <button class="save" id="si-go" type="submit">Sign in</button>
+      </form>
+      <p class="small" style="margin:16px 0 0">Your login is created by the congregation’s secretary. Ask them if you’ve forgotten your password.</p></div></div>`;
+    const e = $('#si-e'); e.value = load(KEYS.user, '') || ''; (e.value ? $('#si-p') : e).focus();
+    $('#si').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const email = e.value.trim().toLowerCase(), pw = $('#si-p').value, err = $('#si-err'), go = $('#si-go');
+      if (!email || !pw) { err.textContent = 'Enter your email and password.'; return; }
+      go.disabled = true; go.textContent = 'Signing in…'; err.textContent = '';
+      const { error } = await S.client.auth.signInWithPassword({ email, password: pw }).catch(x => ({ error: x }));
+      if (error) { err.textContent = isNet(error) ? 'No connection. Check the internet and try again.' : /invalid/i.test(error.message || '') ? 'The email or password is incorrect.' : (error.message || 'Sign-in failed.'); go.disabled = false; go.textContent = 'Sign in'; return; }
+      resolve();
+    });
+  });
+}
+
+/* ---------- live updates ---------- */
+function subscribe() {
+  if (!S.client || typeof S.client.channel !== 'function') return;
+  S.client.channel('attendance-app')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'attendance' }, p => {
+      if (p.eventType === 'DELETE') { const id = p.old && p.old.id; if (id && S.rows.has(id)) { S.rows.delete(id); saveCache(); } }
+      else if (p.new && p.new.meeting_type) applyRow(p.new);
+      renderList(); renderForm(true);
+    })
+    .subscribe(st => { const was = S.live; S.live = st === 'SUBSCRIBED' ? 'live' : (st === 'CLOSED' || st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') ? 'connecting' : S.live; renderStatus(); if (S.live === 'live' && was !== 'live') refresh(); });
+}
+
+/* ---------- screen ---------- */
+const canEdit = () => S.role === 'editor' || S.role === 'attendant';
+function renderApp() {
+  $('#root').innerHTML = `
+    <header class="bar"><div class="bar-in"><span class="bar-logo">${LOGO}</span><h1>Attendance</h1><button class="pill" id="st" data-s="connecting"><i></i><span>Connecting</span></button><button class="menu-btn" id="menu" aria-label="Account"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 17c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></header>
+    <main>
+      ${canEdit() ? '' : '<div class="notice">Your account can view attendance but not change it.</div>'}
+      <div class="seg" role="group" aria-label="Meeting">${['midweek', 'weekend'].map(t => `<button data-type="${t}" aria-pressed="false">${TYPE[t]}</button>`).join('')}</div>
+      <div class="when"><div><div class="when-date" id="when"></div><div class="when-sub" id="when-sub"></div></div>
+        <label class="date-btn">Change date<input type="date" id="date" aria-label="Meeting date"></label></div>
+      <section class="plate" aria-label="Number attending">
+        <div class="plate-top"><span id="plate-label">Number attending</span><button id="reset" type="button">Clear</button></div>
+        <input class="count" id="count" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="9999" placeholder="0" aria-label="Number attending" autocomplete="off">
+        <div class="steps"><button id="m10" type="button" aria-label="Subtract 10">−10</button><button id="m1" type="button" class="big" aria-label="Subtract 1">−</button><button id="p1" type="button" class="big plus" aria-label="Add 1">+</button><button id="p10" type="button" aria-label="Add 10">+10</button></div>
+        <div class="plate-hint">Tap the number to type the total, or tap + for each person.</div>
+      </section>
+      <div class="note-row"><button class="link" id="note-toggle" type="button">Add a note</button><div id="note-wrap" hidden><textarea id="note" placeholder="For example: circuit overseer’s visit"></textarea></div></div>
+      <p class="err" id="err"></p>
+      <button class="save" id="save">Save attendance</button>
+      <p class="saved-note" id="saved-note"></p>
+      <button class="del" id="del" hidden>Delete this meeting</button>
+      <h2>Recent meetings</h2><ul class="list" id="list"></ul>
+      <h2 id="month-title">This month</h2><div class="month" id="month"></div>
+    </main>`;
+  $$('[data-type]').forEach(b => b.onclick = () => { if (S.type === b.dataset.type) return; S.type = b.dataset.type; S.date = lastDateFor(S.type); renderForm(); });
+  $('#date').max = iso(today());
+  $('#date').onchange = e => { const v = e.target.value; if (!v) return; if (v > iso(today())) { toast('That date hasn’t happened yet.', true); e.target.value = S.date; return; } S.date = v; renderForm(); };
+  const cnt = $('#count');
+  cnt.addEventListener('input', () => { let v = cnt.value.replace(/\D/g, '').slice(0, 4); if (cnt.value !== v) cnt.value = v; setDraft(v, $('#note').value.trim()); updateButtons(); });
+  $('#note').addEventListener('input', () => { setDraft(cnt.value, $('#note').value.trim()); updateButtons(); });
+  $('#note-toggle').onclick = () => { S.noteOpen = true; $('#note-wrap').hidden = false; $('#note-toggle').hidden = true; $('#note').focus(); };
+  $('#reset').onclick = () => { cnt.value = ''; setDraft('', $('#note').value.trim()); updateButtons(); };
+  const step = n => { if (!canEdit()) return; const v = Math.min(9999, Math.max(0, (parseInt(cnt.value, 10) || 0) + n)); cnt.value = String(v); setDraft(cnt.value, $('#note').value.trim()); updateButtons(); if (navigator.vibrate) navigator.vibrate(8); };
+  [['m10', -10], ['m1', -1], ['p1', 1], ['p10', 10]].forEach(([id, n]) => holdToRepeat($('#' + id), () => step(n)));
+  $('#save').onclick = save;
+  $('#del').onclick = remove;
+  $('#menu').onclick = account;
+  $('#st').onclick = () => refresh();
+  renderForm(); renderList(); renderStatus();
+}
+/** Hold a button to keep counting. */
+function holdToRepeat(btn, fn) {
+  let t1, t2;
+  const stop = () => { clearTimeout(t1); clearInterval(t2); };
+  btn.addEventListener('pointerdown', e => { if (btn.disabled) return; e.preventDefault(); fn(); t1 = setTimeout(() => { t2 = setInterval(() => { if (btn.disabled) stop(); else fn(); }, 90); }, 450); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+  btn.addEventListener('click', e => e.preventDefault());
+}
+function renderForm(fromLive) {
+  if (!$('#count')) return;
+  $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === S.type)));
+  $('#date').value = S.date;
+  const isToday = S.date === iso(today());
+  $('#when').textContent = longDate(S.date);
+  $('#when-sub').textContent = `${TYPE[S.type]} meeting${isToday ? ', today' : ''}`;
+  const cur = current(), draft = getDraft(), cnt = $('#count');
+  if (!(fromLive && document.activeElement === cnt)) cnt.value = draft ? draft.value : (cur ? String(cur.attendance) : '');
+  const note = draft ? draft.notes : (cur ? cur.notes || '' : '');
+  if (!(fromLive && document.activeElement === $('#note'))) $('#note').value = note || '';
+  const showNote = S.noteOpen || !!note; $('#note-wrap').hidden = !showNote; $('#note-toggle').hidden = showNote;
+  $('#saved-note').textContent = cur ? (cur.pending ? `Saved on this phone as ${cur.attendance}. It will be sent when you’re online.` : `Saved as ${cur.attendance}${cur.updated_by ? ` by ${cur.updated_by.split('@')[0]}` : ''}.${draft ? ' You have unsaved changes.' : ''}`) : (draft ? 'Not saved yet. Your count is kept on this phone until you save it.' : '');
+  $('#del').hidden = !(cur && canEdit());
+  [cnt, ...$$('.steps button'), $('#note'), $('#reset')].forEach(x => x.disabled = !canEdit());
+  $('#err').textContent = '';
+  updateButtons();
+}
+function updateButtons() {
+  const cur = current(), v = $('#count').value, note = $('#note').value.trim();
+  const same = cur && String(cur.attendance) === v && (cur.notes || '') === note;
+  const b = $('#save');
+  b.disabled = !canEdit() || v === '' || same;
+  b.textContent = same ? 'Saved' : cur ? 'Save changes' : 'Save attendance';
+  $('#m10').disabled = $('#m1').disabled = !canEdit() || !(parseInt(v, 10) > 0);
+}
+async function save() {
+  const v = $('#count').value.trim(), note = $('#note').value.trim(), err = $('#err');
+  const n = Number(v);
+  if (v === '' || !Number.isInteger(n) || n < 0 || n > 9999) { err.textContent = 'Enter the total number attending, from 0 to 9999.'; $('#count').focus(); return; }
+  if (S.date > iso(today())) { err.textContent = 'That date hasn’t happened yet.'; return; }
+  const cur = current();
+  if (cur && cur.attendance !== n && !(await confirmSheet('Change the saved count?', `${TYPE[S.type]}, ${longDate(S.date)} is saved as ${cur.attendance}. Change it to ${n}?`, `Change to ${n}`))) return;
+  if (!cur && n === 0 && !(await confirmSheet('Save zero?', 'Save 0 as the number attending? If no meeting was held, leave it empty instead.', 'Save 0'))) return;
+  enqueue({ op: 'upsert', type: S.type, date: S.date, count: n, notes: note, at: Date.now() });
+  delete S.drafts[draftKey()]; store(KEYS.draft, S.drafts);
+  toast(`Saved: ${TYPE[S.type]}, ${shortDate(S.date)}, ${n} attending`);
+  renderForm(); renderList(); flush();
+}
+async function remove() {
+  const cur = current(); if (!cur) return;
+  if (!(await confirmSheet('Delete this meeting?', `Delete the ${TYPE[S.type].toLowerCase()} meeting on ${longDate(S.date)} (${cur.attendance} attending)? It’s removed from the congregation records too.`, 'Delete meeting', true))) return;
+  enqueue({ op: 'delete', type: S.type, date: S.date, at: Date.now() });
+  toast('Meeting deleted'); renderForm(); renderList(); flush();
+}
+function renderList() {
+  const el = $('#list'); if (!el) return;
+  const rows = [...view().values()].sort((a, b) => b.meeting_date.localeCompare(a.meeting_date) || a.meeting_type.localeCompare(b.meeting_type)).slice(0, 10);
+  el.innerHTML = rows.length ? rows.map(r => `<li><button class="row" data-k="${esc(r.meeting_type)}|${esc(r.meeting_date)}"><span><span class="row-date">${esc(shortDate(r.meeting_date))}, ${esc(TYPE[r.meeting_type])}</span>${r.pending ? '<span class="tag">Waiting to send</span>' : ''}<br><span class="row-sub">${esc(DAYS[parse(r.meeting_date).getDay()])}${r.notes ? ', ' + esc(r.notes) : ''}</span></span><span class="row-n">${esc(r.attendance)}</span></button></li>`).join('')
+    : '<li class="empty">No meetings recorded yet. Saved counts appear here.</li>';
+  $$('.row', el).forEach(b => b.onclick = () => { const [t, d] = b.dataset.k.split('|'); S.type = t; S.date = d; renderForm(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  // this month
+  const t = today(), mk = `${t.getFullYear()}-${pad(t.getMonth() + 1)}`;
+  let list = [...view().values()].filter(r => r.meeting_date.startsWith(mk)), title = `${MONTHS[t.getMonth()]} so far`;
+  if (!list.length) { const p = new Date(t.getFullYear(), t.getMonth() - 1, 1); const pk = `${p.getFullYear()}-${pad(p.getMonth() + 1)}`; const prev = [...view().values()].filter(r => r.meeting_date.startsWith(pk)); if (prev.length) { list = prev; title = MONTHS[p.getMonth()]; } }
+  $('#month-title').textContent = title;
+  const stat = type => { const xs = list.filter(r => r.meeting_type === type); return xs.length ? `<b>${Math.round(xs.reduce((a, r) => a + Number(r.attendance), 0) / xs.length)}</b><span>${TYPE[type]} average, ${xs.length} meeting${xs.length === 1 ? '' : 's'}</span>` : `<b>–</b><span>${TYPE[type]}, none recorded</span>`; };
+  $('#month').innerHTML = `<div class="mstat">${stat('midweek')}</div><div class="mstat">${stat('weekend')}</div>`;
+}
+function renderStatus() {
+  const b = $('#st'); if (!b) return;
+  const waiting = S.queue.length;
+  let s = S.online ? S.live : 'offline', text = s === 'live' ? 'Live' : s === 'offline' ? 'Offline' : 'Connecting';
+  if (S.busy) text = 'Sending…';
+  if (waiting && !S.busy) text = `${text}, ${waiting} waiting`;
+  b.dataset.s = s; $('span', b).textContent = text;
+  b.title = s === 'live' ? 'Connected. Changes from others appear right away.' : waiting ? 'Saved counts will be sent when the connection returns. Tap to try now.' : 'Tap to check for updates.';
+}
+function account() {
+  sheet(`<h3>Account</h3><p>Signed in as ${esc(S.email)}${S.role === 'viewer' ? ' (view only)' : ''}.</p>
+    <div class="btns"><button class="btn" data-pw>Change password</button><button class="btn danger" data-out>Sign out</button><button class="btn" data-close>Close</button></div>`, (b, close) => {
+    $('[data-close]', b).onclick = close;
+    $('[data-pw]', b).onclick = () => { close(); changePassword(); };
+    $('[data-out]', b).onclick = async () => {
+      close();
+      const waiting = S.queue.length;
+      if (!(await confirmSheet('Sign out?', waiting ? `${waiting} saved count${waiting === 1 ? ' hasn’t' : 's haven’t'} been sent yet and will be lost. Connect to the internet first to keep ${waiting === 1 ? 'it' : 'them'}.` : 'You’ll need your email and password to sign in again.', waiting ? 'Sign out anyway' : 'Sign out', !!waiting))) return;
+      try { await S.client?.auth.signOut(); } catch (e) { }
+      [KEYS.auth, KEYS.cache, KEYS.queue, KEYS.draft].forEach(k => localStorage.removeItem(k));
+      location.reload();
+    };
+  });
+}
+function changePassword() {
+  sheet(`<h3>Change password</h3><label class="f" for="pw1">New password</label><input class="t" id="pw1" type="password" autocomplete="new-password"><label class="f" for="pw2">Repeat new password</label><input class="t" id="pw2" type="password" autocomplete="new-password"><p class="err" id="pw-err"></p><div class="btns" style="margin-top:14px"><button class="btn primary" data-ok>Change password</button><button class="btn" data-no>Cancel</button></div>`, (b, close) => {
+    $('[data-no]', b).onclick = close;
+    $('[data-ok]', b).onclick = async () => {
+      const a = $('#pw1', b).value, c = $('#pw2', b).value, err = $('#pw-err', b);
+      if (a.length < 8) { err.textContent = 'Use at least 8 characters.'; return; }
+      if (a !== c) { err.textContent = 'The two passwords don’t match.'; return; }
+      const { error } = await S.client.auth.updateUser({ password: a });
+      if (error) { err.textContent = isNet(error) ? 'No connection. Try again when you’re online.' : error.message; return; }
+      close(); toast('Password changed');
+    };
+  });
+}
+start();
+</script>
+</body>
+</html>
