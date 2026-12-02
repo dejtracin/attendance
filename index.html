@@ -67,8 +67,12 @@ main{max-width:480px;margin:0 auto;padding:18px 16px 48px}
 .when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 12px}
 .when-date{font:700 20px/1.25 var(--display);letter-spacing:-.01em}
 .when-sub{font-size:14px;color:var(--muted)}
-.date-btn{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden}
-.date-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.date-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;flex:none}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.quick button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 8px;font-size:15.5px;font-weight:700;color:var(--text);text-align:left}
+.quick button small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.quick button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+input.t[type=date]{min-height:50px}
 
 /* the counter plate */
 .plate{background:var(--plate);border-radius:22px;padding:18px 16px 16px;color:#fff}
@@ -378,7 +382,7 @@ function renderApp() {
       ${canEdit() ? '' : '<div class="notice">Your account can view attendance but not change it.</div>'}
       <div class="seg" role="group" aria-label="Meeting">${['midweek', 'weekend'].map(t => `<button data-type="${t}" aria-pressed="false">${TYPE[t]}</button>`).join('')}</div>
       <div class="when"><div><div class="when-date" id="when"></div><div class="when-sub" id="when-sub"></div></div>
-        <label class="date-btn">Change date<input type="date" id="date" aria-label="Meeting date"></label></div>
+        <button class="date-btn" id="date-btn" type="button">Change date</button></div>
       <section class="plate" aria-label="Number attending">
         <div class="plate-top"><span id="plate-label">Number attending</span><button id="reset" type="button">Clear</button></div>
         <input class="count" id="count" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="9999" placeholder="0" aria-label="Number attending" autocomplete="off">
@@ -394,8 +398,7 @@ function renderApp() {
       <h2 id="month-title">This month</h2><div class="month" id="month"></div>
     </main>`;
   $$('[data-type]').forEach(b => b.onclick = () => { if (S.type === b.dataset.type) return; S.type = b.dataset.type; S.date = lastDateFor(S.type); renderForm(); });
-  $('#date').max = iso(today());
-  $('#date').onchange = e => { const v = e.target.value; if (!v) return; if (v > iso(today())) { toast('That date hasn’t happened yet.', true); e.target.value = S.date; return; } S.date = v; renderForm(); };
+  $('#date-btn').onclick = chooseDate;
   const cnt = $('#count');
   cnt.addEventListener('input', () => { let v = cnt.value.replace(/\D/g, '').slice(0, 4); if (cnt.value !== v) cnt.value = v; setDraft(v, $('#note').value.trim()); updateButtons(); });
   $('#note').addEventListener('input', () => { setDraft(cnt.value, $('#note').value.trim()); updateButtons(); });
@@ -409,6 +412,28 @@ function renderApp() {
   $('#st').onclick = () => refresh();
   renderForm(); renderList(); renderStatus();
 }
+/** Choose the meeting date: recent meeting days as quick choices, or any past date. */
+function chooseDate() {
+  const recent = []; let d = parse(lastDateFor(S.type));
+  for (let i = 0; i < 6; i++) { recent.push(iso(d)); d = new Date(d); d.setDate(d.getDate() - 7); }
+  const saved = view();
+  sheet(`<h3>Choose the ${TYPE[S.type].toLowerCase()} meeting</h3>
+    <div class="quick">${recent.map(x => { const r = saved.get(keyOf(S.type, x)); return `<button type="button" data-d="${x}" aria-pressed="${x === S.date}">${esc(shortDate(x))}<small>${r ? `${r.attendance} attending` : 'Not recorded'}</small></button>`; }).join('')}</div>
+    <label class="f" for="pick">Or pick any date</label>
+    <input class="t" type="date" id="pick" max="${iso(today())}" value="${S.date}">
+    <p class="err" id="pick-err"></p>
+    <div class="btns" style="margin-top:14px"><button class="btn primary" data-ok>Use this date</button><button class="btn" data-no>Cancel</button></div>`, (b, close) => {
+    const use = v => {
+      if (!v) { $('#pick-err', b).textContent = 'Choose a date.'; return; }
+      if (v > iso(today())) { $('#pick-err', b).textContent = 'That date hasn’t happened yet.'; return; }
+      S.date = v; close(); renderForm();
+    };
+    $$('[data-d]', b).forEach(x => x.onclick = () => use(x.dataset.d));
+    $('[data-ok]', b).onclick = () => use($('#pick', b).value);
+    $('[data-no]', b).onclick = close;
+    $('#pick', b).addEventListener('keydown', e => { if (e.key === 'Enter') use(e.target.value); });
+  });
+}
 /** Hold a button to keep counting. */
 function holdToRepeat(btn, fn) {
   let t1, t2;
@@ -421,7 +446,6 @@ function holdToRepeat(btn, fn) {
 function renderForm(fromLive) {
   if (!$('#count')) return;
   $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === S.type)));
-  $('#date').value = S.date;
   const isToday = S.date === iso(today());
   $('#when').textContent = longDate(S.date);
   $('#when-sub').textContent = `${TYPE[S.type]} meeting${isToday ? ', today' : ''}`;
