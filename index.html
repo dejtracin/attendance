@@ -108,6 +108,9 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.01em;margin:30px 2px 10px}
 .list li+li{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:12px 14px;color:var(--text)}
 .row:active{background:var(--paper)}
+.row.on{background:var(--wait-soft);box-shadow:inset 4px 0 0 var(--amber)}
+.group+.group{margin-top:16px}
+.group h3{font:700 16px/1.2 var(--body);color:var(--muted);margin:0 2px 8px}
 .row-date{font-weight:700}
 .row-sub{font-size:14px;color:var(--muted)}
 .row-n{font:800 28px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -394,10 +397,10 @@ function renderApp() {
       <button class="save" id="save">Save attendance</button>
       <p class="saved-note" id="saved-note"></p>
       <button class="del" id="del" hidden>Delete this meeting</button>
-      <h2>Recent meetings</h2><ul class="list" id="list"></ul>
+      <h2>Recent meetings</h2><div id="lists"></div>
       <h2 id="month-title">This month</h2><div class="month" id="month"></div>
     </main>`;
-  $$('[data-type]').forEach(b => b.onclick = () => { if (S.type === b.dataset.type) return; S.type = b.dataset.type; S.date = lastDateFor(S.type); renderForm(); });
+  $$('[data-type]').forEach(b => b.onclick = () => { if (S.type === b.dataset.type) return; S.type = b.dataset.type; S.date = lastDateFor(S.type); renderForm(); renderList(); });
   $('#date-btn').onclick = chooseDate;
   const cnt = $('#count');
   cnt.addEventListener('input', () => { let v = cnt.value.replace(/\D/g, '').slice(0, 4); if (cnt.value !== v) cnt.value = v; setDraft(v, $('#note').value.trim()); updateButtons(); });
@@ -426,7 +429,7 @@ function chooseDate() {
     const use = v => {
       if (!v) { $('#pick-err', b).textContent = 'Choose a date.'; return; }
       if (v > iso(today())) { $('#pick-err', b).textContent = 'That date hasn’t happened yet.'; return; }
-      S.date = v; close(); renderForm();
+      S.date = v; close(); renderForm(); renderList();
     };
     $$('[data-d]', b).forEach(x => x.onclick = () => use(x.dataset.d));
     $('[data-ok]', b).onclick = () => use($('#pick', b).value);
@@ -488,11 +491,16 @@ async function remove() {
   toast('Meeting deleted'); renderForm(); renderList(); flush();
 }
 function renderList() {
-  const el = $('#list'); if (!el) return;
-  const rows = [...view().values()].sort((a, b) => b.meeting_date.localeCompare(a.meeting_date) || a.meeting_type.localeCompare(b.meeting_type)).slice(0, 10);
-  el.innerHTML = rows.length ? rows.map(r => `<li><button class="row" data-k="${esc(r.meeting_type)}|${esc(r.meeting_date)}"><span><span class="row-date">${esc(shortDate(r.meeting_date))}, ${esc(TYPE[r.meeting_type])}</span>${r.pending ? '<span class="tag">Waiting to send</span>' : ''}<br><span class="row-sub">${esc(DAYS[parse(r.meeting_date).getDay()])}${r.notes ? ', ' + esc(r.notes) : ''}</span></span><span class="row-n">${esc(r.attendance)}</span></button></li>`).join('')
-    : '<li class="empty">No meetings recorded yet. Saved counts appear here.</li>';
-  $$('.row', el).forEach(b => b.onclick = () => { const [t, d] = b.dataset.k.split('|'); S.type = t; S.date = d; renderForm(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const el = $('#lists'); if (!el) return;
+  const all = [...view().values()].sort((a, b) => b.meeting_date.localeCompare(a.meeting_date));
+  el.innerHTML = ['midweek', 'weekend'].map(type => {
+    const rows = all.filter(r => r.meeting_type === type).slice(0, 6);
+    return `<section class="group" aria-labelledby="g-${type}"><h3 id="g-${type}">${TYPE[type]}</h3><ul class="list">${rows.length ? rows.map(r => {
+      const on = r.meeting_type === S.type && r.meeting_date === S.date;
+      return `<li><button class="row${on ? ' on' : ''}" data-k="${esc(r.meeting_type)}|${esc(r.meeting_date)}" ${on ? 'aria-current="true"' : ''}><span><span class="row-date">${esc(shortDate(r.meeting_date))}</span>${r.pending ? '<span class="tag">Waiting to send</span>' : ''}<br><span class="row-sub">${esc(DAYS[parse(r.meeting_date).getDay()])}${r.notes ? ', ' + esc(r.notes) : ''}</span></span><span class="row-n">${esc(r.attendance)}</span></button></li>`;
+    }).join('') : `<li class="empty">No ${TYPE[type].toLowerCase()} meetings recorded yet.</li>`}</ul></section>`;
+  }).join('');
+  $$('.row', el).forEach(b => b.onclick = () => { const [t, d] = b.dataset.k.split('|'); S.type = t; S.date = d; renderForm(); renderList(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   // this month
   const t = today(), mk = `${t.getFullYear()}-${pad(t.getMonth() + 1)}`;
   let list = [...view().values()].filter(r => r.meeting_date.startsWith(mk)), title = `${MONTHS[t.getMonth()]} so far`;
